@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>動物旅記 · Privacy policy · プライバシーポリシー</title>
+<style>
+  body { margin: 2rem auto; padding: 0 1rem; max-width: 42rem; color: #233831; background: #faf8ef; font: 1rem/1.65 system-ui, sans-serif; }
+  header { position: sticky; top: 0; padding: .5rem 0; background: #faf8ef; }
+  nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+  section { scroll-margin-top: 6rem; }
+  section + section { border-top: 1px solid #d0dacf; margin-top: 2rem; }
+  a { color: #176647; }
+  a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<header>
+<a id="return-to-game" href="../index.html#parents" hidden>回到遊戲 · Back to the game · ゲームに戻る</a>
+<nav aria-label="語言 · Languages · 言語">
+  <a href="#zh" lang="zh-Hant">繁體中文</a>
+  <a href="#en" lang="en">English</a>
+  <a href="#ja" lang="ja">日本語</a>
+</nav>
+</header>
+<main>
+  <section id="zh" lang="zh-Hant" aria-labelledby="policy-zh">
+    <h1 id="policy-zh">《動物旅記》私隱政策</h1>
+    <p>遊戲毋須建立帳戶。進度、貼紙、遊玩設定和本機對弈時選填的名字只用來提供遊戲功能，保存在裝置上。iOS 版另在裝置上保留一份備份，以便還原進度。</p>
+    <p>遊戲不會把這些資料傳給開發者或第三方，也沒有廣告、追蹤或使用分析。</p>
+    <p>家長可在首頁的「給家長」選擇「清除貼紙與進度」，清除遊玩紀錄和對弈名字。語言和聲音等設定會保留。刪除 App 會移除這部裝置上的 App 資料。</p>
+  </section>
+  <section id="en" lang="en" aria-labelledby="policy-en">
+    <h1 id="policy-en">Animal Tales Privacy Policy</h1>
+    <p>Animal Tales works without an account. Progress, stickers, preferences and optional names entered for local chess matches are stored on your device to support gameplay. On iOS, the app also keeps an on-device copy to restore progress.</p>
+    <p>The game does not send this information to the developer or third parties. It has no ads, tracking or usage analytics.</p>
+    <p>To erase gameplay records and chess names, open For parents on the home screen and choose Clear stickers and progress. Preferences such as language and sound are kept. Deleting the app removes its data from this device.</p>
+  </section>
+  <section id="ja" lang="ja" aria-labelledby="policy-ja">
+    <h1 id="policy-ja">『どうぶつ旅日記』プライバシーポリシー</h1>
+    <p>アカウントを作らずに遊べます。進み具合、シール、設定、対面対局で任意に入力した名前は、ゲームで使うために端末内に保存されます。iOS 版は進み具合を復元できるよう、端末内にバックアップも保存します。</p>
+    <p>これらの情報がゲームから開発者や第三者に送信されることはありません。広告、トラッキング、利用状況の分析はありません。</p>
+    <p>ホームの「保護者の方へ」からシールと進み具合を消去すると、プレイ記録と対局の名前が消えます。言語や音などの設定は保持されます。アプリを削除すると、この端末のアプリデータが削除されます。</p>
+  </section>
+</main>
+<script>
+  if (new URLSearchParams(location.search).get('app') === '1') {
+    const back = document.getElementById('return-to-game');
+    const requested = location.hash.slice(1);
+    const language = requested === 'en' || requested === 'ja' ? requested : 'zh';
+    const labels = {zh:'回到遊戲', en:'Back to the game', ja:'ゲームに戻る'};
+    back.textContent = labels[language] || labels.zh;
+    back.lang = language === 'en' || language === 'ja' ? language : 'zh-Hant';
+    back.hidden = false;
+  }
+</script>
+</body>
+</html>
